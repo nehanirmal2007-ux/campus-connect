@@ -3,115 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <title>Campus Connect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 body {
-    font-family: Arial;
     margin: 0;
-    background: #f5f5f5;
-    transition: 0.3s;
+    font-family: Arial;
+    background: #f4f6f9;
 }
 
 header {
     background: linear-gradient(45deg, #4CAF50, #2e7d32);
     color: white;
+    padding: 20px;
     text-align: center;
-    padding: 25px;
 }
 
 nav {
     background: #333;
-    text-align: center;
+    display: flex;
+    justify-content: space-around;
 }
 
-nav a {
-    color: white;
-    padding: 14px 20px;
-    display: inline-block;
-    text-decoration: none;
-}
-
-nav a:hover {
-    background: #4CAF50;
-}
-
-.hero {
-    text-align: center;
-    padding: 50px;
-}
-
-button {
-    padding: 10px 20px;
-    background: #4CAF50;
-    color: white;
+nav button {
+    background: none;
     border: none;
+    color: white;
+    padding: 15px;
     cursor: pointer;
-    border-radius: 5px;
-    margin: 5px;
 }
 
-button:hover {
-    background: #2e7d32;
+nav button:hover {
+    background: #555;
 }
 
-#features {
+.section {
+    display: none;
     padding: 20px;
-    text-align: center;
+}
+
+.active {
+    display: block;
 }
 
 .card {
     background: white;
-    margin: 15px;
-    padding: 20px;
-    display: inline-block;
-    width: 220px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-
-.card:hover {
-    transform: scale(1.05);
-}
-
-#contentArea {
-    background: white;
-    margin: 20px;
-    padding: 20px;
+    padding: 15px;
+    margin: 10px 0;
     border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-input {
-    padding: 8px;
-    width: 200px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
-
-ul {
-    list-style: none;
-    padding: 0;
-}
-
-li {
-    background: #e8f5e9;
-    margin: 5px;
-    padding: 8px;
-    border-radius: 5px;
-    display: flex;
-    justify-content: space-between;
-}
-
-.deleteBtn {
-    background: red;
-}
-
-footer {
-    background: #333;
-    color: white;
-    text-align: center;
+input, textarea {
+    width: 100%;
     padding: 10px;
+    margin-top: 5px;
+}
+
+button.main {
+    margin-top: 10px;
+    padding: 10px;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    cursor: pointer;
 }
 
 .dark {
@@ -119,124 +74,114 @@ footer {
     color: white;
 }
 </style>
-
 </head>
+
 <body>
 
 <header>
-    <h1>Campus Connect</h1>
-    <p>Mini Student Service Platform</p>
+<h1>Campus Connect</h1>
+<button onclick="toggleDark()">🌙 Toggle Mode</button>
 </header>
 
 <nav>
-    <a href="#">Home</a>
-    <a href="#features">Features</a>
-    <a href="#contact">Contact</a>
+<button onclick="show('announcements')">Announcements</button>
+<button onclick="show('events')">Events</button>
+<button onclick="show('notes')">Notes</button>
+<button onclick="show('chat')">Chat</button>
 </nav>
 
-<section class="hero">
-    <h2>Connect. Share. Grow.</h2>
-    <p>Helping students collaborate easily</p>
-    <button onclick="showMessage()">Join Now</button>
-    <button onclick="toggleDark()">🌙 Dark Mode</button>
-</section>
+<!-- Announcements -->
+<div id="announcements" class="section active">
+<h2>📢 Announcements</h2>
 
-<section id="features">
-    <h2>Features</h2>
+<textarea id="announcementText" placeholder="Write announcement..."></textarea>
+<button class="main" onclick="addAnnouncement()">Post</button>
 
-    <div class="card" onclick="openSection('notes')">📚 Notes</div>
-    <div class="card" onclick="openSection('skills')">💡 Skills</div>
-    <div class="card" onclick="openSection('market')">🛒 Market</div>
-    <div class="card" onclick="openSection('project')">👥 Projects</div>
-</section>
+<div id="announcementList"></div>
+</div>
 
-<section id="contentArea"></section>
+<!-- Events -->
+<div id="events" class="section">
+<h2>📅 Events</h2>
 
-<section id="contact">
-    <h2>Contact</h2>
-    <p>Email: campusconnect@gmail.com</p>
-</section>
+<input id="eventName" placeholder="Event Name">
+<input id="eventDate" type="date">
+<button class="main" onclick="addEvent()">Add Event</button>
 
-<footer>
-    <p>© 2026 Campus Connect</p>
-</footer>
+<div id="eventList"></div>
+</div>
+
+<!-- Notes -->
+<div id="notes" class="section">
+<h2>📁 Notes Sharing</h2>
+
+<input id="noteTitle" placeholder="Title">
+<textarea id="noteContent" placeholder="Write notes..."></textarea>
+<button class="main" onclick="addNote()">Upload</button>
+
+<div id="noteList"></div>
+</div>
+
+<!-- Chat -->
+<div id="chat" class="section">
+<h2>💬 Chat</h2>
+
+<div id="chatBox" style="height:200px; overflow:auto; border:1px solid #ccc; padding:10px;"></div>
+
+<input id="chatInput" placeholder="Type message...">
+<button class="main" onclick="sendMessage()">Send</button>
+</div>
 
 <script>
-// Welcome
-function showMessage() {
-    alert("Welcome to Campus Connect!");
+function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
 }
 
-// Dark Mode
+// Announcements
+function addAnnouncement() {
+    let text = document.getElementById("announcementText").value;
+    if (!text) return;
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerText = text;
+    document.getElementById("announcementList").prepend(div);
+}
+
+// Events
+function addEvent() {
+    let name = document.getElementById("eventName").value;
+    let date = document.getElementById("eventDate").value;
+    if (!name || !date) return;
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<b>${name}</b><br>${date}`;
+    document.getElementById("eventList").prepend(div);
+}
+
+// Notes
+function addNote() {
+    let title = document.getElementById("noteTitle").value;
+    let content = document.getElementById("noteContent").value;
+    if (!title || !content) return;
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `<b>${title}</b><br>${content}`;
+    document.getElementById("noteList").prepend(div);
+}
+
+// Chat
+function sendMessage() {
+    let msg = document.getElementById("chatInput").value;
+    if (!msg) return;
+    let div = document.createElement("div");
+    div.innerText = "You: " + msg;
+    document.getElementById("chatBox").append(div);
+}
+
+// Dark mode
 function toggleDark() {
     document.body.classList.toggle("dark");
-}
-
-// Open sections
-function openSection(type) {
-
-    if (type === "notes") {
-        contentArea.innerHTML = `
-        <h2>📚 Notes</h2>
-        <input type="file">
-        <button onclick="addNote()">Upload</button>
-        <ul id="list"></ul>`;
-    }
-
-    if (type === "skills") {
-        contentArea.innerHTML = `
-        <h2>💡 Skills</h2>
-        <input id="input" placeholder="Enter skill">
-        <button onclick="addItem()">Add</button>
-        <ul id="list"></ul>`;
-    }
-
-    if (type === "market") {
-        contentArea.innerHTML = `
-        <h2>🛒 Marketplace</h2>
-        <input id="input" placeholder="Item name">
-        <button onclick="addItem()">Post</button>
-        <ul id="list"></ul>`;
-    }
-
-    if (type === "project") {
-        contentArea.innerHTML = `
-        <h2>👥 Projects</h2>
-        <input id="input" placeholder="Project idea">
-        <button onclick="addItem()">Add</button>
-        <ul id="list"></ul>`;
-    }
-}
-
-// Add items
-function addItem() {
-    let input = document.getElementById("input");
-    let list = document.getElementById("list");
-
-    if (input.value !== "") {
-        let li = document.createElement("li");
-
-        li.innerHTML = `
-        ${input.value}
-        <button class="deleteBtn" onclick="this.parentElement.remove()">X</button>
-        `;
-
-        list.appendChild(li);
-        input.value = "";
-    }
-}
-
-// Notes upload simulation
-function addNote() {
-    let list = document.getElementById("list");
-
-    let li = document.createElement("li");
-    li.innerHTML = `
-    📄 File uploaded
-    <button class="deleteBtn" onclick="this.parentElement.remove()">X</button>
-    `;
-
-    list.appendChild(li);
 }
 </script>
 
