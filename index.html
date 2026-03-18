@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Campus Connect</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f5f5;
+    transition: 0.3s;
+}
+
+header {
+    background: linear-gradient(45deg, #4CAF50, #2e7d32);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    background: #333;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    padding: 14px 20px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+nav a:hover {
+    background: #4CAF50;
+}
+
+.hero {
+    text-align: center;
+    padding: 50px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+button:hover {
+    background: #2e7d32;
+}
+
+#features {
+    padding: 20px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    margin: 15px;
+    padding: 20px;
+    display: inline-block;
+    width: 220px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+#contentArea {
+    background: white;
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    padding: 8px;
+    width: 200px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #e8f5e9;
+    margin: 5px;
+    padding: 8px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.deleteBtn {
+    background: red;
+}
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+.dark {
+    background: #121212;
+    color: white;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Campus Connect</h1>
+    <p>Mini Student Service Platform</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+    <h2>Connect. Share. Grow.</h2>
+    <p>Helping students collaborate easily</p>
+    <button onclick="showMessage()">Join Now</button>
+    <button onclick="toggleDark()">🌙 Dark Mode</button>
+</section>
+
+<section id="features">
+    <h2>Features</h2>
+
+    <div class="card" onclick="openSection('notes')">📚 Notes</div>
+    <div class="card" onclick="openSection('skills')">💡 Skills</div>
+    <div class="card" onclick="openSection('market')">🛒 Market</div>
+    <div class="card" onclick="openSection('project')">👥 Projects</div>
+</section>
+
+<section id="contentArea"></section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <p>Email: campusconnect@gmail.com</p>
+</section>
+
+<footer>
+    <p>© 2026 Campus Connect</p>
+</footer>
+
+<script>
+// Welcome
+function showMessage() {
+    alert("Welcome to Campus Connect!");
+}
+
+// Dark Mode
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+// Open sections
+function openSection(type) {
+
+    if (type === "notes") {
+        contentArea.innerHTML = `
+        <h2>📚 Notes</h2>
+        <input type="file">
+        <button onclick="addNote()">Upload</button>
+        <ul id="list"></ul>`;
+    }
+
+    if (type === "skills") {
+        contentArea.innerHTML = `
+        <h2>💡 Skills</h2>
+        <input id="input" placeholder="Enter skill">
+        <button onclick="addItem()">Add</button>
+        <ul id="list"></ul>`;
+    }
+
+    if (type === "market") {
+        contentArea.innerHTML = `
+        <h2>🛒 Marketplace</h2>
+        <input id="input" placeholder="Item name">
+        <button onclick="addItem()">Post</button>
+        <ul id="list"></ul>`;
+    }
+
+    if (type === "project") {
+        contentArea.innerHTML = `
+        <h2>👥 Projects</h2>
+        <input id="input" placeholder="Project idea">
+        <button onclick="addItem()">Add</button>
+        <ul id="list"></ul>`;
+    }
+}
+
+// Add items
+function addItem() {
+    let input = document.getElementById("input");
+    let list = document.getElementById("list");
+
+    if (input.value !== "") {
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+        ${input.value}
+        <button class="deleteBtn" onclick="this.parentElement.remove()">X</button>
+        `;
+
+        list.appendChild(li);
+        input.value = "";
+    }
+}
+
+// Notes upload simulation
+function addNote() {
+    let list = document.getElementById("list");
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+    📄 File uploaded
+    <button class="deleteBtn" onclick="this.parentElement.remove()">X</button>
+    `;
+
+    list.appendChild(li);
+}
+</script>
+
+</body>
+</html>
